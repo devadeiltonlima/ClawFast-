@@ -85,18 +85,19 @@ Ele escolhe as ferramentas, executa, mostra a saída ao vivo e entrega o resulta
 
 | | |
 |---|---|
-| **Auditoria de código** | Rode dentro do seu projeto e peça uma auditoria. Ele vira só leitura, rastreia o fluxo de dados (SQLi, injeção, XSS, segredos, cripto fraca) e só reporta o que consegue provar. Escreve apenas o `ANALISE_PROJETO_<data>.md`. |
+| **Auditoria de código** | Rode dentro do seu projeto e peça uma auditoria. Ele vira só leitura, separa frontend, backend, dados, o que está exposto e configuração, rastreia o fluxo de dados (SQLi, injeção, XSS, segredos, cripto fraca) e só reporta o que consegue provar. A metodologia de segurança da Cloudflare vem embutida: ele só encerra quando os validadores aprovam ou quando a lacuna fica declarada no laudo. Se a auditoria for interrompida, continua de onde parou. O laudo sai no `ANALISE_PROJETO_<data>.md`. |
 | **Rede e escopo** | Requisição HTTP nativa, recon de subdomínio, portas e conteúdo, ferramentas que você já tem instaladas e verificação de exploit. Se algo for sair do escopo, ele para e pergunta. |
-| **Avaliação multi-agente** | Um orquestrador sobe quatro agentes (Discovery, Web, Source, Validator) no mesmo alvo e cruza código com superfície para achar falhas como SSRF e injeção. |
+| **Agentes** | Quando o trabalho pede, a IA cria agentes, um por tarefa. Os de só leitura (explorar, planejar, verificar) não conseguem gravar, apagar nem instalar nada. Peça uma avaliação completa e um orquestrador sobe quatro agentes (Discovery, Web, Source, Validator) no mesmo alvo e cruza código com superfície para achar falhas como SSRF e injeção. |
 | **Google Dorks** | Pacotes no estilo GHDB para segredos, backups, configs, `.git` exposto e painéis de admin, sem chave, via DuckDuckGo e Bing. |
 | **Conectar APIs** | Cole a chave no chat. Ele reconhece o serviço (Shodan, VirusTotal, OpenAI, GitHub e outros), guarda local e mostra o segredo sempre mascarado. |
 | **Engenharia reversa** | APK, XAPK, AAB, DEX, ELF, PE e Mach-O: descompila, confere compatibilidade, assina para release e abre `.so` no Ghidra. Nada é instalado sem você marcar. |
 | **Skills** | Ensine técnicas e checklists, ou use as skills que você já tem no Claude e no Codex. Veja [Skills](#skills-terminal) logo abaixo. |
 | **Instruções do projeto** | Escreva um `CLAWFAST.md` (ou `AGENTS.md` / `CLAUDE.md`) na pasta e ele segue essas regras em toda conversa. Um `~/.clawfast/CLAWFAST.md` vale para qualquer pasta. |
+| **Uma conversa, um assunto** | Cada conversa tem o próprio grafo, achados e escopo. Uma conversa nova não traz alvo nem próximo passo de outra; quando você pede, ele consulta o que outra conversa descobriu. |
 | **Memória** | Fale "lembra que…" ou "nunca…" e ele guarda suas preferências para qualquer projeto e modelo. Veja e apague com `/preferencias`. |
 | **25 gateways de IA** | `/api` conecta NVIDIA, OpenRouter, Gemini, OpenAI, Claude, Groq, DeepSeek, Ollama, LM Studio ou qualquer API compatível com OpenAI. |
 | **Cérebro externo** | `/conect` deixa o Claude Code, Codex ou Gemini dirigir o clawfast via MCP, preso em `127.0.0.1` e protegido por token. |
-| **Contexto longo** | Quando a conversa chega perto do limite do modelo, a parte antiga vira resumo e a recente fica inteira. `/compact` faz na hora, `/autocompact 300k` define o limite. |
+| **Contexto longo** | Em trabalho longo, saídas antigas de ferramenta saem do contexto e ficam guardadas como evidência fora do projeto; quando o trabalho volta a elas, ele lê de volta só o trecho que importa. Perto do limite do modelo, a parte antiga da conversa vira resumo e a recente fica inteira. `/compact` faz na hora, `/autocompact 300k` define o limite. |
 | **Fallback de modelos** | Se um modelo falha ou bate no limite de uso, ele passa para o próximo sozinho. |
 
 ### Parar tudo na hora
@@ -181,11 +182,13 @@ O clawfast agora também tem um app de desktop. Ele já vem com o mesmo motor do
 | | |
 |---|---|
 | **Conversas na lateral** | Todas as sessões salvas com título automático. Clique para voltar a uma, renomeie ou apague (o que você apaga fica 30 dias numa lixeira antes de sumir). |
-| **Trabalho visível e organizado** | Cada comando, ferramenta e pesquisa vira um cartão recolhido. Um clique abre o comando e a saída. A resposta da IA fica limpa por cima, e todo bloco de código tem botão de copiar. |
+| **Trabalho visível e organizado** | Enquanto a IA trabalha, pensamentos e ferramentas ficam num bloco só ("Pensou por 12s, executou 5 comandos"). Um clique abre cada comando e a saída. A resposta da IA fica limpa por cima, e todo bloco de código tem botão de copiar. |
 | **Permissões da sessão** | Ao lado do modelo, escolha como a sessão age: **Padrão**, **Confirmar ações** (pede aprovação para tudo), **Planejamento** (só planeja), **Seguir sem pedir** (executa tudo sem perguntar) ou **Negar sem perguntar** (o que precisaria de aprovação é negado e ele segue sozinho). |
 | **Avisos do Windows** | Com o app em segundo plano, ele avisa quando uma execução longa termina ou quando uma aprovação está esperando você. |
-| **Painel lateral** (`Ctrl+.`) | O que está rodando agora, quanto do contexto já foi usado, a lista de tarefas do plano, os agentes trabalhando em paralelo, as skills que a IA leu, os sites visitados e os conectores ativos. |
-| **Caixa de mensagem completa** | Escolha o modelo e o esforço de raciocínio ali mesmo, anexe imagens, abra os comandos com `/` e mande mensagens novas enquanto ele trabalha (elas entram na fila). |
+| **Painel lateral** (`Ctrl+.`) | O que está rodando agora, quanto do contexto já foi usado (e quanto foi guardado como evidência ou lido do cache), a lista de tarefas do plano, os agentes trabalhando em paralelo, as skills que a IA leu, os sites visitados e os conectores ativos. Clique num agente para ver o prompt, o modelo, o esforço e o que ele está fazendo. |
+| **Caixa de mensagem completa** | Escolha o modelo e o esforço de raciocínio ali mesmo (no OpenRouter, a lista mostra o preço de entrada e de saída de cada modelo), anexe imagens, abra os comandos com `/` e mande mensagens novas enquanto ele trabalha (elas entram na fila). |
+| **Modo rápido** | Quando o modelo aceita (Claude Opus 5.5, Fable 5.2 e Mythos 5.2 na Anthropic, GPT da OpenAI, modelos Fast do Codex e modelos do OpenRouter servidos por 2 provedores ou mais), aparece um raio ao lado do modelo. Ligado, um aviso mostra quanto custa a mais. |
+| **Conversa paralela** | Selecione um trecho da resposta para perguntar sobre ele numa conversa ao lado ou para citar na sua próxima mensagem. |
 | **Ações em cada mensagem sua** | Editar, voltar até ali e reenviar, começar uma conversa nova a partir dela, ou copiar. |
 | **Perguntas em formulário** | Quando a IA precisa de uma decisão sua, ela pergunta num formulário com opções, em vez de parar no meio. |
 | **Confere se terminou** | Antes de encerrar, um verificador silencioso confere se o pedido foi atendido. Se faltou algo, ele volta e faz só o que faltou, sem repetir a resposta. |
@@ -226,7 +229,7 @@ Uma skill é um conhecimento empacotado: um procedimento, um checklist, um playb
 
 #### Tudo do terminal, dentro do app
 
-Auditoria de código, recon, avaliação multi-agente, Google Dorks, conectar APIs, engenharia reversa, memória, gateways de IA e contexto longo funcionam igual no app, porque o motor é o mesmo. Os comandos de barra também: digite `/` na caixa de mensagem.
+Auditoria de código, recon, agentes, Google Dorks, conectar APIs, engenharia reversa, memória, gateways de IA e contexto longo funcionam igual no app, porque o motor é o mesmo. Os comandos de barra também: digite `/` na caixa de mensagem.
 
 #### Atualizar
 

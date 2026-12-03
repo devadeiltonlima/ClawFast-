@@ -60,18 +60,19 @@
 <section class="bloco" id="o-que-faz">
   <h2>O que ele faz</h2>
   <div class="grade">
-    <article><h3>Auditoria de código</h3><p>Rode dentro do seu projeto e peça uma auditoria. Ele vira só leitura, rastreia o fluxo de dados (SQLi, injeção, XSS, segredos, cripto fraca) e só reporta o que consegue provar. Escreve apenas o <code>ANALISE_PROJETO_&lt;data&gt;.md</code>.</p></article>
+    <article><h3>Auditoria de código</h3><p>Rode dentro do seu projeto e peça uma auditoria. Ele vira só leitura, separa frontend, backend, dados, o que está exposto e configuração, rastreia o fluxo de dados (SQLi, injeção, XSS, segredos, cripto fraca) e só reporta o que consegue provar. A metodologia de segurança da Cloudflare vem embutida: ele só encerra quando os validadores aprovam ou quando a lacuna fica declarada no laudo. Se a auditoria for interrompida, continua de onde parou. O laudo sai no <code>ANALISE_PROJETO_&lt;data&gt;.md</code>.</p></article>
     <article><h3>Rede e escopo</h3><p>Requisição HTTP nativa, recon de subdomínio, portas e conteúdo, ferramentas que você já tem instaladas e verificação de exploit. Se algo for sair do escopo, ele para e pergunta.</p></article>
-    <article><h3>Avaliação multi-agente</h3><p>Um orquestrador sobe quatro agentes (Discovery, Web, Source, Validator) no mesmo alvo e cruza código com superfície para achar falhas como SSRF e injeção.</p></article>
+    <article><h3>Agentes</h3><p>Quando o trabalho pede, a IA cria agentes, um por tarefa. Os de só leitura (explorar, planejar, verificar) não conseguem gravar, apagar nem instalar nada. Peça uma avaliação completa e um orquestrador sobe quatro agentes (Discovery, Web, Source, Validator) no mesmo alvo e cruza código com superfície para achar falhas como SSRF e injeção.</p></article>
     <article><h3>Google Dorks</h3><p>Pacotes no estilo GHDB para segredos, backups, configs, <code>.git</code> exposto e painéis de admin, sem chave, via DuckDuckGo e Bing.</p></article>
     <article><h3>Conectar APIs</h3><p>Cole a chave no chat. Ele reconhece o serviço (Shodan, VirusTotal, OpenAI, GitHub e outros), guarda local e mostra o segredo sempre mascarado.</p></article>
     <article><h3>Engenharia reversa</h3><p>APK, XAPK, AAB, DEX, ELF, PE e Mach-O: descompila, confere compatibilidade, assina para release e abre <code>.so</code> no Ghidra. Nada é instalado sem você marcar.</p></article>
     <article><h3>Skills</h3><p>Ensine técnicas e checklists, ou use as skills que você já tem no Claude e no Codex. Veja <a href="#skills">Skills</a> logo abaixo.</p></article>
     <article><h3>Instruções do projeto</h3><p>Escreva um <code>CLAWFAST.md</code> (ou <code>AGENTS.md</code> / <code>CLAUDE.md</code>) na pasta e ele segue essas regras em toda conversa. Um <code>~/.clawfast/CLAWFAST.md</code> vale para qualquer pasta.</p></article>
+    <article><h3>Uma conversa, um assunto</h3><p>Cada conversa tem o próprio grafo, achados e escopo. Uma conversa nova não traz alvo nem próximo passo de outra; quando você pede, ele consulta o que outra conversa descobriu.</p></article>
     <article><h3>Memória</h3><p>Fale "lembra que…" ou "nunca…" e ele guarda suas preferências para qualquer projeto e modelo. Veja e apague com <code>/preferencias</code>.</p></article>
     <article><h3>25 gateways de IA</h3><p><code>/api</code> conecta NVIDIA, OpenRouter, Gemini, OpenAI, Claude, Groq, DeepSeek, Ollama, LM Studio ou qualquer API compatível com OpenAI.</p></article>
     <article><h3>Cérebro externo</h3><p><code>/conect</code> deixa o Claude Code, Codex ou Gemini dirigir o clawfast via MCP, preso em <code>127.0.0.1</code> e protegido por token.</p></article>
-    <article><h3>Contexto longo</h3><p>Quando a conversa chega perto do limite do modelo, a parte antiga vira resumo e a recente fica inteira. <code>/compact</code> faz na hora, <code>/autocompact 300k</code> define o limite.</p></article>
+    <article><h3>Contexto longo</h3><p>Em trabalho longo, saídas antigas de ferramenta saem do contexto e ficam guardadas como evidência fora do projeto; quando o trabalho volta a elas, ele lê de volta só o trecho que importa. Perto do limite do modelo, a parte antiga da conversa vira resumo e a recente fica inteira. <code>/compact</code> faz na hora, <code>/autocompact 300k</code> define o limite.</p></article>
     <article><h3>Fallback de modelos</h3><p>Se um modelo falha ou bate no limite de uso, ele passa para o próximo sozinho.</p></article>
   </div>
 </section>
@@ -178,11 +179,13 @@ export PATH="$HOME/.clawfast-runtime/bin:$PATH"</pre><button type="button" class
   <h3>O que o app soma ao clawfast</h3>
   <div class="grade">
     <article><h3>Conversas na lateral</h3><p>Todas as sessões salvas com título automático. Clique para voltar a uma, renomeie ou apague (o que você apaga fica 30 dias numa lixeira antes de sumir).</p></article>
-    <article><h3>Trabalho visível e organizado</h3><p>Cada comando, ferramenta e pesquisa vira um cartão recolhido. Um clique abre o comando e a saída. A resposta da IA fica limpa por cima, e todo bloco de código tem botão de copiar.</p></article>
+    <article><h3>Trabalho visível e organizado</h3><p>Enquanto a IA trabalha, pensamentos e ferramentas ficam num bloco só ("Pensou por 12s, executou 5 comandos"). Um clique abre cada comando e a saída. A resposta da IA fica limpa por cima, e todo bloco de código tem botão de copiar.</p></article>
     <article><h3>Permissões da sessão</h3><p>Ao lado do modelo, escolha como a sessão age: <b>Padrão</b>, <b>Confirmar ações</b> (pede aprovação para tudo), <b>Planejamento</b> (só planeja), <b>Seguir sem pedir</b> (executa tudo sem perguntar) ou <b>Negar sem perguntar</b> (o que precisaria de aprovação é negado e ele segue sozinho).</p></article>
     <article><h3>Avisos do Windows</h3><p>Com o app em segundo plano, ele avisa quando uma execução longa termina ou quando uma aprovação está esperando você.</p></article>
-    <article><h3>Painel lateral <kbd>Ctrl+.</kbd></h3><p>O que está rodando agora, quanto do contexto já foi usado, a lista de tarefas do plano, os agentes trabalhando em paralelo, as skills que a IA leu, os sites visitados e os conectores ativos.</p></article>
-    <article><h3>Caixa de mensagem completa</h3><p>Escolha o modelo e o esforço de raciocínio ali mesmo, anexe imagens, abra os comandos com <code>/</code> e mande mensagens novas enquanto ele trabalha (elas entram na fila).</p></article>
+    <article><h3>Painel lateral <kbd>Ctrl+.</kbd></h3><p>O que está rodando agora, quanto do contexto já foi usado (e quanto foi guardado como evidência ou lido do cache), a lista de tarefas do plano, os agentes trabalhando em paralelo, as skills que a IA leu, os sites visitados e os conectores ativos. Clique num agente para ver o prompt, o modelo, o esforço e o que ele está fazendo.</p></article>
+    <article><h3>Caixa de mensagem completa</h3><p>Escolha o modelo e o esforço de raciocínio ali mesmo (no OpenRouter, a lista mostra o preço de entrada e de saída de cada modelo), anexe imagens, abra os comandos com <code>/</code> e mande mensagens novas enquanto ele trabalha (elas entram na fila).</p></article>
+    <article><h3>Modo rápido</h3><p>Quando o modelo aceita (Claude Opus 5.5, Fable 5.2 e Mythos 5.2 na Anthropic, GPT da OpenAI, modelos Fast do Codex e modelos do OpenRouter servidos por 2 provedores ou mais), aparece um raio ao lado do modelo. Ligado, um aviso mostra quanto custa a mais.</p></article>
+    <article><h3>Conversa paralela</h3><p>Selecione um trecho da resposta para perguntar sobre ele numa conversa ao lado ou para citar na sua próxima mensagem.</p></article>
     <article><h3>Ações em cada mensagem sua</h3><p>Editar, voltar até ali e reenviar, começar uma conversa nova a partir dela, ou copiar.</p></article>
     <article><h3>Perguntas em formulário</h3><p>Quando a IA precisa de uma decisão sua, ela pergunta num formulário com opções, em vez de parar no meio.</p></article>
     <article><h3>Confere se terminou</h3><p>Antes de encerrar, um verificador silencioso confere se o pedido foi atendido. Se faltou algo, ele volta e faz só o que faltou, sem repetir a resposta.</p></article>
@@ -209,7 +212,7 @@ export PATH="$HOME/.clawfast-runtime/bin:$PATH"</pre><button type="button" class
   <div class="duas">
     <div>
       <h3>Tudo do terminal, dentro do app</h3>
-      <p>Auditoria de código, recon, avaliação multi-agente, Google Dorks, conectar APIs, engenharia reversa, memória, gateways de IA e contexto longo funcionam igual no app, porque o motor é o mesmo. Os comandos de barra também: digite <code>/</code> na caixa de mensagem.</p>
+      <p>Auditoria de código, recon, agentes, Google Dorks, conectar APIs, engenharia reversa, memória, gateways de IA e contexto longo funcionam igual no app, porque o motor é o mesmo. Os comandos de barra também: digite <code>/</code> na caixa de mensagem.</p>
     </div>
     <div>
       <h3>Atualizar</h3>
