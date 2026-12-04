@@ -1,13 +1,15 @@
 <div align="center">
 
-<img src="assets/capa.png" alt="CLAWFAST — O ghostcyber do seu terminal" width="100%">
+<img src="assets/capa.png" alt="ClawFast — AI cybersecurity agent for authorized penetration testing, security audits and terminal automation" width="100%">
 
 # CLAWFAST
 
-**Um agente de pentest que mora no seu terminal.**
+**Agente de IA para cibersegurança, pentest autorizado e auditoria de código.**
 
-Você fala em português, ele pensa, executa e prova.<br>
-Com as suas chaves, sem login e sem limite de uso.
+**AI cybersecurity agent for authorized penetration testing and security auditing.**
+
+Você fala em português, o ClawFast analisa, executa verificações autorizadas e reúne evidências.<br>
+Use suas próprias chaves de API, respeitando os limites e custos de cada provedor.
 
 <img src="https://img.shields.io/github/v/release/devadeiltonlima/ClawFast-?style=flat-square&label=vers%C3%A3o&color=FFD600&labelColor=111111" alt="versão">
 <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-FFD600?style=flat-square&labelColor=111111" alt="licença MIT">
@@ -25,6 +27,20 @@ O clawfast é um operador de segurança que trabalha na sua frente. Ele roda com
 As ferramentas de pentest vivem espalhadas, um scanner aqui, um script ali, o relatório no fim. O clawfast junta tudo num lugar só, guiado por conversa, rodando na sua máquina.
 
 > Use o clawfast só em sistemas que você tem autorização explícita para testar.
+
+## AI cybersecurity agent — English overview
+
+ClawFast is a local AI security agent and terminal-based cybersecurity assistant for authorized ethical hacking, penetration testing, application security (AppSec), source code security audits and vulnerability assessment. It is available as a CLI for Windows, Linux and macOS, with a Windows desktop application in beta.
+
+- **AI-powered security auditing:** source review, structured findings, independent validation and the bundled Cloudflare security-audit methodology.
+- **Agentic security workflows:** specialized subagents, task orchestration, security evidence management and adaptive context optimization.
+- **Claude Code, OpenAI Codex and Gemini CLI integration:** connect external AI coding agents through the Model Context Protocol (MCP); import compatible skills from Claude and Codex.
+- **Multi-model support:** use your own API keys with Anthropic Claude, OpenAI, Google Gemini, OpenRouter, NVIDIA and other supported providers.
+- **Local-first security tools:** authorized web and API assessment, reverse engineering support and evidence-based reporting.
+
+This public repository provides documentation and compiled release distributions. ClawFast is an independent project, not an official product of Anthropic, OpenAI, Google or Cloudflare. Use it only on systems you own or have explicit authorization to assess.
+
+Website: [clawfast.co](https://clawfast.co) · [Download ClawFast](https://github.com/devadeiltonlima/ClawFast-/releases/latest)
 
 <a id="instalar"></a>
 
